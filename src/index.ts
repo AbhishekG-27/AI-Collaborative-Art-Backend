@@ -53,7 +53,7 @@ io.on("connection", (socket) => {
       index: number;
     }) => {
       // TODO: update possion in db
-      socket.to(roomId).emit("draw", { index, data: data });
+      socket.to(roomId).emit("update_drawing", { index, data: data });
     }
   );
 

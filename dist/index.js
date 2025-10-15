@@ -33,7 +33,8 @@ io.on("connection", (socket) => {
     });
     socket.on("update_drawing", async ({ roomId, data, index, }) => {
         // TODO: update possion in db
-        socket.to(roomId).emit("draw", { index, data: data });
+        console.log(data);
+        socket.to(roomId).emit("update_drawing", { index, data: data });
     });
     socket.on("disconnect", async () => {
         console.log("User disconnected:", socket.id);
